@@ -1,19 +1,20 @@
 # borc-odeme-takip
 
-`input.txt` dosyasından vatandaş borç kayıtlarını okuyup gecikme faizi, ödeme ve taksit işlemlerini yapan Java konsol uygulaması.
+Okul projesi olarak yazdığım Java borç takip uygulaması. `input.txt` dosyasındaki kayıtları okuyor, gecikmiş borçlara aylık %4.9 faiz ekliyor ve yapılan ödemeleri `output.txt` dosyasına yazıyor.
 
-## Ne Yapar?
-- `input.txt` içindeki CSV kayıtlarını (`ad,soyad,tc,borc,odendi,gecenAy`) okur ve güncel durumu `output.txt` dosyasına yazar.
-- Gecikmiş borçlara aylık %4.9 faiz uygular; kuruş kaybı olmaması için tutarlarda `BigDecimal` kullanır.
-- Ödeme sırasında 6 haneli kart numarasını kontrol eder.
-- Tam ödeme, kısmi ödeme, peşin kapatma veya 3 / 6 / 9 / 12 ay taksit (aylık %5.3 faiz) seçenekleri sunar ve ilk vade tarihini hesaplar.
-- Yapılan işlemleri tarih-saat bilgisiyle `odeme_gecmisi.txt` dosyasına ekler.
+Kullanıcı ödeme yaparken 6 haneli kart numarası giriyor. Borcun tamamı ödenmezse kalan tutar peşin kapatılabiliyor veya 3, 6, 9, 12 ay taksit (aylık %5.3 faiz) yapılabiliyor. Her işlem tarih bilgisiyle `odeme_gecmisi.txt` dosyasına ekleniyor. Kuruş hesaplarında kayma olmaması için `BigDecimal` kullandım.
 
-## Çalıştırma
+Örnek `input.txt` satırı:
+```text
+Ahmet,Yilmaz,12345678901,5000.00,false,4
+```
+
+Çalıştırmak için:
 ```bash
 javac -d out src/model/*.java src/io/*.java src/service/*.java src/Main.java
 java -cp out Main
 ```
 
-## English Summary
-Simple file-based Java console app for tracking debts and installment payments. Reads CSV records from `input.txt`, calculates monthly late interest (4.9%) and 3/6/9/12-month installment plans (5.3%) using `BigDecimal`, validates card input with regex, logs transactions to `odeme_gecmisi.txt`, and writes updated records to `output.txt`.
+---
+
+**EN:** Java console app that reads citizen debt records from `input.txt` and saves updated balances to `output.txt`. It calculates monthly late interest (4.9%), supports partial payments or 3/6/9/12-month installments (5.3%) with `BigDecimal`, checks 6-digit card numbers, and writes payment logs to `odeme_gecmisi.txt`.
