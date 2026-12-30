@@ -1,0 +1,10 @@
+*.class
+bin/
+out/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+output.txt
+odeme_gecmisi.txt

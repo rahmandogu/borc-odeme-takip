@@ -1,0 +1,4 @@
+Ahmet,Yilmaz,12345678901,5000.00,false,4
+Ayse,Demir,23456789012,3200.00,false,2
+Mehmet,Kaya,34567890123,1500.00,true,0
+Zeynep,Celik,45678901234,8400.00,false,6
